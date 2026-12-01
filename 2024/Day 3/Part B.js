@@ -6,7 +6,10 @@ const mulRegex = /mul\((\d{1,3}),(\d{1,3})\)/g;
 // regex to match do()
 const doRegex = /do\(\)/g;
 const dontRegex = /don't\(\)/g;
-const combinedRegexes = new RegExp(`(${mulRegex.source})|(${dontRegex.source})|(${doRegex.source})`, 'g');
+const combinedRegexes = new RegExp(
+	`(${mulRegex.source})|(${dontRegex.source})|(${doRegex.source})`,
+	'g'
+);
 
 const run = (puzzle) => {
 	const data = getFileData(import.meta, puzzle);

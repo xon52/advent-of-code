@@ -22,7 +22,8 @@ const hash = (str) => {
 };
 
 // Get focusing power
-const getFocusingPower = (boxNumber, slotNumber, focus) => (boxNumber + 1) * (slotNumber + 1) * focus;
+const getFocusingPower = (boxNumber, slotNumber, focus) =>
+	(boxNumber + 1) * (slotNumber + 1) * focus;
 
 // ===========================================================
 // PART 1
@@ -51,7 +52,10 @@ data2.forEach(({ code, operator, focus }, dataIndex) => {
 
 // Get focusing power
 boxes.forEach((box, boxNumber) => {
-	box.forEach(({ code, focus }, slotNumber) => (focusingPower += getFocusingPower(boxNumber, slotNumber, focus)));
+	box.forEach(
+		({ code, focus }, slotNumber) =>
+			(focusingPower += getFocusingPower(boxNumber, slotNumber, focus))
+	);
 });
 
 console.log('Part 2:', focusingPower);

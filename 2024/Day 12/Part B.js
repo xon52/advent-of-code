@@ -143,9 +143,11 @@ const calculateFinalScore = (visited) => {
 		}
 		areas.get(plot.areaId).plots.push(plot);
 		const perimeterSides = plot.perimeterSides;
-		if (perimeterSides.north) areas.get(plot.areaId).uniquePerimeterSideIds.add(perimeterSides.north);
+		if (perimeterSides.north)
+			areas.get(plot.areaId).uniquePerimeterSideIds.add(perimeterSides.north);
 		if (perimeterSides.east) areas.get(plot.areaId).uniquePerimeterSideIds.add(perimeterSides.east);
-		if (perimeterSides.south) areas.get(plot.areaId).uniquePerimeterSideIds.add(perimeterSides.south);
+		if (perimeterSides.south)
+			areas.get(plot.areaId).uniquePerimeterSideIds.add(perimeterSides.south);
 		if (perimeterSides.west) areas.get(plot.areaId).uniquePerimeterSideIds.add(perimeterSides.west);
 	}
 

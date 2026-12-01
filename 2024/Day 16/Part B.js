@@ -55,7 +55,10 @@ const move = (x, y, direction, grid, visited, queue, path) => {
 	for (const move of moves) {
 		const { x, y, direction, cost } = move;
 		const totalCost = getPathCost(path) + cost;
-		if (!visited.has(`${x},${y},${direction}`) || visited.get(`${x},${y},${direction}`) >= totalCost) {
+		if (
+			!visited.has(`${x},${y},${direction}`) ||
+			visited.get(`${x},${y},${direction}`) >= totalCost
+		) {
 			visited.set(`${x},${y},${direction}`, totalCost);
 			queue.push({ pos: { x, y }, direction, path: [...path, move] });
 		}
@@ -120,7 +123,9 @@ const run = (puzzle) => {
 	console.log(minCost);
 	console.log(`Unique positions: ${countUniquePositions(bestPaths)}`); // Log unique positions from bestPaths
 
-	const uniquePositions = Array.from(new Set(bestPaths.flat().map((move) => `${move.x},${move.y}`))); // Get unique positions from bestPaths
+	const uniquePositions = Array.from(
+		new Set(bestPaths.flat().map((move) => `${move.x},${move.y}`))
+	); // Get unique positions from bestPaths
 	// overlayUniquePositions(grid, uniquePositions); // Overlay unique positions on the grid
 };
 

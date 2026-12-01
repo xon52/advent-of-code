@@ -28,6 +28,5 @@ const run = (puzzle) => {
 	console.log(puzzle, count);
 };
 
-
 run('sample');
 run('puzzle');

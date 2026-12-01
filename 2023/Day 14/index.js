@@ -103,4 +103,4 @@ const patternStarts = pattern[0].cycle;
 const patternLength = pattern.length;
 const patternIndex = (maxCycles - patternStarts) % patternLength;
 
-console.log('Part 2:', pattern[patternIndex-1].weight);
+console.log('Part 2:', pattern[patternIndex - 1].weight);

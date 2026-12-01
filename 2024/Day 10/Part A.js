@@ -57,7 +57,8 @@ const findPaths = (grid, start, currentPath = [start]) => {
 			const pathKey = JSON.stringify([start, nextStep]);
 			if (
 				!paths.some(
-					(existingPath) => JSON.stringify([existingPath[0], existingPath[existingPath.length - 1]]) === pathKey
+					(existingPath) =>
+						JSON.stringify([existingPath[0], existingPath[existingPath.length - 1]]) === pathKey
 				)
 			) {
 				paths.push(newPath);
@@ -69,7 +70,8 @@ const findPaths = (grid, start, currentPath = [start]) => {
 				const pathKey = JSON.stringify([path[0], path[path.length - 1]]);
 				if (
 					!paths.some(
-						(existingPath) => JSON.stringify([existingPath[0], existingPath[existingPath.length - 1]]) === pathKey
+						(existingPath) =>
+							JSON.stringify([existingPath[0], existingPath[existingPath.length - 1]]) === pathKey
 					)
 				) {
 					paths.push(path);

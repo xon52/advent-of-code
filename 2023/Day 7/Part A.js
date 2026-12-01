@@ -6,7 +6,21 @@ const run = (target) => {
 	const getHand = (str) => str.split(' ')[0];
 	const getHandPoints = (str) => str.split(' ')[1];
 
-	const cardRanks = { A: 14, K: 13, Q: 12, J: 11, T: 10, 9: 9, 8: 8, 7: 7, 6: 6, 5: 5, 4: 4, 3: 3, 2: 2 };
+	const cardRanks = {
+		A: 14,
+		K: 13,
+		Q: 12,
+		J: 11,
+		T: 10,
+		9: 9,
+		8: 8,
+		7: 7,
+		6: 6,
+		5: 5,
+		4: 4,
+		3: 3,
+		2: 2,
+	};
 
 	const getSetScore = (str) => {
 		const arr = str.split('');
@@ -44,12 +58,12 @@ const run = (target) => {
 	});
 
 	// Result
-  // for (let i=0;i<1000;i+=100) {
+	// for (let i=0;i<1000;i+=100) {
 	// console.log(cardsRanked.map((e) => [e, getSetScore(getHand(e))]).slice(i,i+100));
-  // }
+	// }
 	const result = cardsRanked.map((e, i) => +getHandPoints(e) * (i + 1)).reduce((p, c) => p + c, 0);
-  console.log(result)
+	console.log(result);
 };
 
 // run('sample');
-run('puzzle')
+run('puzzle');

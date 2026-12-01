@@ -6,7 +6,8 @@ const target = 'sample';
 const data = getFileData(import.meta, target);
 const map = data.map((e) => e.split('').map((f) => +f));
 let visited = create2DArray(map.length, map[0].length, 0);
-const getVisited = () => visited.map((e) => e.map((f) => (f === 0 ? ' . ' : f)).join(' ')).join('\n');
+const getVisited = () =>
+	visited.map((e) => e.map((f) => (f === 0 ? ' . ' : f)).join(' ')).join('\n');
 visited[0][0] = 0;
 // const resetVisited = () => visited = create2DArray(map.length, map[0].length, '.');
 let visitedCount = 0;
@@ -15,11 +16,7 @@ const travelDirs = (x, y, dir, dirCount) => {
 	['up', 'down', 'left', 'right'].forEach((d) => {
 		const dx = d === 'up' ? -1 : d === 'down' ? 1 : 0;
 		const dy = d === 'left' ? -1 : d === 'right' ? 1 : 0;
-		if (
-			visited[x + dx] === undefined ||
-			visited[x + dx][y + dy] === undefined
-		)
-			return;
+		if (visited[x + dx] === undefined || visited[x + dx][y + dy] === undefined) return;
 		travel(x, y, x + dx, y + dy, d, dir === d ? dirCount + 1 : 0);
 	});
 };

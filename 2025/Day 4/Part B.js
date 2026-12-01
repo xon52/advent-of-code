@@ -6,14 +6,18 @@ const run = (puzzle) => {
 
 	const MIN_NEIGHBORS = 4;
 	const directions = [
-		[-1, -1], [-1, 0], [-1, 1],
-		[0, -1], [0, 1],
-		[1, -1], [1, 0], [1, 1],
+		[-1, -1],
+		[-1, 0],
+		[-1, 1],
+		[0, -1],
+		[0, 1],
+		[1, -1],
+		[1, 0],
+		[1, 1],
 	];
 
 	const isValidPosition = (row, col) => {
-		return row >= 0 && row < grid.length &&
-			col >= 0 && col < grid[row].length;
+		return row >= 0 && row < grid.length && col >= 0 && col < grid[row].length;
 	};
 
 	const countNeighbors = (row, col) => {

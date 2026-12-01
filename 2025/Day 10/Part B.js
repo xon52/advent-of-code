@@ -5,7 +5,6 @@ const run = (puzzle) => {
 
 	const data = getFileData(import.meta, puzzle);
 
-
 	const endTime = performance.now();
 	const elapsedTime = (endTime - startTime).toFixed(3);
 

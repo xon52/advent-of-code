@@ -3,7 +3,7 @@ import { getFileData } from '../../helpers/index.js';
 const parseLine = (line) => {
 	const diagramMatch = line.match(/\[([.#]+)\]/);
 	const diagram = diagramMatch[1];
-	const target = diagram.split('').map(c => c === '#');
+	const target = diagram.split('').map((c) => c === '#');
 	const buttonMatches = line.matchAll(/\(([0-9,]+)\)/g);
 	const buttons = [];
 	for (const match of buttonMatches) {

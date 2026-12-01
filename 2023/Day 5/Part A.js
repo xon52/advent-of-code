@@ -10,10 +10,10 @@ const convert = (seed, ranges) => {
 	// Default is 1:1
 	let result = seed;
 	// If found in special ranges set result
-  for (let r=0; r<ranges.length;r++) {
-    const [dest, source, range] = ranges[r];
+	for (let r = 0; r < ranges.length; r++) {
+		const [dest, source, range] = ranges[r];
 		if (seed >= source && seed <= source + range) return dest + seed - source;
-  }
+	}
 	return result;
 };
 
@@ -29,7 +29,6 @@ const run = (puzzle) => {
 	const stages = [];
 	for (let i = 1; i < data2.length; i++) stages.push(dataSplitter(data2[i]));
 
-
 	// Work through seeds
 	const results = seeds.map((seed) => {
 		for (let s = 0; s < stages.length; s++) {
@@ -38,8 +37,8 @@ const run = (puzzle) => {
 		return seed;
 	});
 
-  // Get minimum result
-  const result = results.reduce((p,c)=>c<p?c:p)
+	// Get minimum result
+	const result = results.reduce((p, c) => (c < p ? c : p));
 	console.log(puzzle, result);
 };
 

@@ -1,9 +1,9 @@
 import { getFileData } from '../../helpers/index.js';
 
-// 123 328  51 64 
-//  45 64  387 23 
+// 123 328  51 64
+//  45 64  387 23
 //   6 98  215 314
-// *   +   *   +  
+// *   +   *   +
 
 // The rightmost problem is 4 + 431 + 623 = 1058
 // The second problem from the right is 175 * 581 * 32 = 3253600
@@ -24,7 +24,7 @@ const run = (puzzle) => {
 	const operate = (numbers, operator) => {
 		const operations = {
 			'*': (a, b) => a * b,
-			'+': (a, b) => a + b
+			'+': (a, b) => a + b,
 		};
 		return numbers.slice(1).reduce(operations[operator], numbers[0]);
 	};
@@ -58,7 +58,7 @@ const run = (puzzle) => {
 	const elapsedTime = (endTime - startTime).toFixed(3);
 
 	console.log(puzzle, total, `(${elapsedTime}ms)`);
-}
+};
 
 run('sample');
 run('puzzle');

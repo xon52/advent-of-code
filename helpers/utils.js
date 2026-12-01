@@ -17,7 +17,8 @@ export const getDifferencesCount = (a, b) => {
  * @param {any[][]} matrix
  * @returns {any[][]}
  */
-export const transpose2DArray = (matrix) => matrix[0].map((col, c) => matrix.map((row, r) => matrix[r][c]));
+export const transpose2DArray = (matrix) =>
+	matrix[0].map((col, c) => matrix.map((row, r) => matrix[r][c]));
 
 /**
  * Rotate a 2d array clockwise

@@ -6,7 +6,8 @@ const splitNumbers = (str) =>
 		.split(' | ')
 		.map((e) => [...e.split(' ').filter((g) => g !== '')]);
 
-const findMatches = (winningNumbers, myNumbers) => myNumbers.filter((e) => winningNumbers.includes(e));
+const findMatches = (winningNumbers, myNumbers) =>
+	myNumbers.filter((e) => winningNumbers.includes(e));
 
 const run = (puzzle) => {
 	const data = getFileData(import.meta, puzzle);

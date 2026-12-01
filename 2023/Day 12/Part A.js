@@ -56,7 +56,9 @@ if (isMainThread) {
 	data.forEach((row, index) => {
 		const [arrangement, condition] = row.split(' ');
 		const conditions = condition.split(',').map((e) => +e);
-		const worker = new Worker(getFilePath(import.meta), { workerData: { arrangement, conditions, index } });
+		const worker = new Worker(getFilePath(import.meta), {
+			workerData: { arrangement, conditions, index },
+		});
 		worker.on('message', (res) => {
 			console.log('Worker', index, 'done:', res);
 			results.push(res);

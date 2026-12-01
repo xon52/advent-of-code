@@ -25,4 +25,4 @@ const run = (target) => {
 };
 
 // run('sample');
-run('puzzle')
+run('puzzle');

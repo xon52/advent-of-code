@@ -50,7 +50,9 @@ const process = (pointer, instructions, registerA, registerB, registerC, output)
 	let nextPointer = pointer + 2;
 	console.log(opcode, comboOperand, nextPointer);
 	if (opcode === 0) {
-		registerA = Math.floor(registerA / 2 ** getComboOperandValue(comboOperand, registerA, registerB, registerC));
+		registerA = Math.floor(
+			registerA / 2 ** getComboOperandValue(comboOperand, registerA, registerB, registerC)
+		);
 		console.log('registerA', registerA);
 	} else if (opcode === 1) {
 		registerB = registerB ^ comboOperand;
@@ -67,10 +69,14 @@ const process = (pointer, instructions, registerA, registerB, registerC, output)
 		output.push(getComboOperandValue(comboOperand, registerA, registerB, registerC) % 8);
 		console.log('output', output);
 	} else if (opcode === 6) {
-		registerB = Math.floor(registerA / 2 ** getComboOperandValue(comboOperand, registerA, registerB, registerC));
+		registerB = Math.floor(
+			registerA / 2 ** getComboOperandValue(comboOperand, registerA, registerB, registerC)
+		);
 		console.log('registerB', registerB);
 	} else if (opcode === 7) {
-		registerC = Math.floor(registerA / 2 ** getComboOperandValue(comboOperand, registerA, registerB, registerC));
+		registerC = Math.floor(
+			registerA / 2 ** getComboOperandValue(comboOperand, registerA, registerB, registerC)
+		);
 		console.log('registerC', registerC);
 	}
 	if (nextPointer > instructions.length - 1) {

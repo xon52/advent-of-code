@@ -49,14 +49,14 @@ const step = (points, maxX, maxY) => {
 				point.x + point.vx < 0
 					? point.x + point.vx + maxX
 					: point.x + point.vx >= maxX
-					? point.x + point.vx - maxX
-					: point.x + point.vx,
+						? point.x + point.vx - maxX
+						: point.x + point.vx,
 			y:
 				point.y + point.vy < 0
 					? point.y + point.vy + maxY
 					: point.y + point.vy >= maxY
-					? point.y + point.vy - maxY
-					: point.y + point.vy,
+						? point.y + point.vy - maxY
+						: point.y + point.vy,
 			vx: point.vx,
 			vy: point.vy,
 		};

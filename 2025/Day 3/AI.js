@@ -7,49 +7,45 @@ import { getFileData } from '../../helpers/index.js';
 // The total output joltage is now much larger: 987654321111 + 811111111119 + 434234234278 + 888911112111 = 3121910778619.
 
 const run = (puzzle) => {
-  const data = getFileData(import.meta, puzzle);
-  const banks = data.map((line) => line.split('').map(Number));
+	const data = getFileData(import.meta, puzzle);
+	const banks = data.map((line) => line.split('').map(Number));
 
-  let sum = 0;
+	let sum = 0;
 
-  for (const bank of banks) {
-    const firstMax = Math.max(...bank.slice(0, bank.length - 12));
-    const firstMaxIndex = bank.indexOf(firstMax);
+	for (const bank of banks) {
+		const firstMax = Math.max(...bank.slice(0, bank.length - 12));
+		const firstMaxIndex = bank.indexOf(firstMax);
 
-    const remaining = bank.slice(firstMaxIndex);
+		const remaining = bank.slice(firstMaxIndex);
 
-    // Use greedy algorithm on the remaining segment to select best 12 digits
-    // This keeps the "find starting position" idea but uses proper selection
-    const toRemove = remaining.length - 12;
-    const stack = [];
-    let removed = 0;
+		// Use greedy algorithm on the remaining segment to select best 12 digits
+		// This keeps the "find starting position" idea but uses proper selection
+		const toRemove = remaining.length - 12;
+		const stack = [];
+		let removed = 0;
 
-    for (let i = 0; i < remaining.length; i++) {
-      const digit = remaining[i];
-      // While we can remove more and current digit is larger than stack top,
-      // remove smaller digits from stack to make room for larger ones
-      while (
-        stack.length > 0 &&
-        stack[stack.length - 1] < digit &&
-        removed < toRemove
-      ) {
-        stack.pop();
-        removed++;
-      }
-      stack.push(digit);
-    }
+		for (let i = 0; i < remaining.length; i++) {
+			const digit = remaining[i];
+			// While we can remove more and current digit is larger than stack top,
+			// remove smaller digits from stack to make room for larger ones
+			while (stack.length > 0 && stack[stack.length - 1] < digit && removed < toRemove) {
+				stack.pop();
+				removed++;
+			}
+			stack.push(digit);
+		}
 
-    // If we still have more than 12 digits, remove from the end
-    while (stack.length > 12) {
-      stack.pop();
-    }
+		// If we still have more than 12 digits, remove from the end
+		while (stack.length > 12) {
+			stack.pop();
+		}
 
-    const max = Number(stack.join(''));
-    sum += max;
-    // console.log(max);
-  }
+		const max = Number(stack.join(''));
+		sum += max;
+		// console.log(max);
+	}
 
-  console.log(puzzle, sum);
+	console.log(puzzle, sum);
 };
 
 run('sample');

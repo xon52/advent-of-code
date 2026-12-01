@@ -13,7 +13,7 @@ const run = (puzzle) => {
 
 	const getDistance = (p1, p2) => {
 		return Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2 + (p2.z - p1.z) ** 2);
-	}
+	};
 
 	const mergeCircuits = (p1, p2) => {
 		if (p1.circuitId === p2.circuitId) return false;
@@ -25,12 +25,12 @@ const run = (puzzle) => {
 		}
 
 		return true;
-	}
+	};
 
 	const allConnected = () => {
 		const firstCircuitId = positions[0].circuitId;
-		return positions.every(pos => pos.circuitId === firstCircuitId);
-	}
+		return positions.every((pos) => pos.circuitId === firstCircuitId);
+	};
 
 	// Find all pairs and sort by distance
 	const pairs = [];
@@ -39,7 +39,7 @@ const run = (puzzle) => {
 			pairs.push({
 				p1: positions[i],
 				p2: positions[j],
-				distance: getDistance(positions[i], positions[j])
+				distance: getDistance(positions[i], positions[j]),
 			});
 		}
 	}

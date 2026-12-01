@@ -6,7 +6,21 @@ const run = (target) => {
 	const getHand = (str) => str.split(' ')[0];
 	const getHandPoints = (str) => str.split(' ')[1];
 
-	const cardRanks = { A: 14, K: 13, Q: 12, T: 11, 9: 8, 8: 7, 7: 6, 6: 5, 5: 4, 4: 3, 3: 2, 2: 1, J: 0 };
+	const cardRanks = {
+		A: 14,
+		K: 13,
+		Q: 12,
+		T: 11,
+		9: 8,
+		8: 7,
+		7: 6,
+		6: 5,
+		5: 4,
+		4: 3,
+		3: 2,
+		2: 1,
+		J: 0,
+	};
 
 	const getHighestScore = (str) => {
 		const arr = str.split('');

@@ -19,7 +19,8 @@ const run = (puzzle) => {
 
 		const mapIndex = newMap.indexOf(map[i][0]);
 		const firstNull = newMap.findIndex(
-			(x, j) => x == null && j < mapIndex && newMap.slice(j, j + map[i].length).every((x) => x == null)
+			(x, j) =>
+				x == null && j < mapIndex && newMap.slice(j, j + map[i].length).every((x) => x == null)
 		);
 		if (firstNull == -1) continue;
 		if (!newMap.slice(firstNull, firstNull + map[i].length).every((x) => x == null)) continue;

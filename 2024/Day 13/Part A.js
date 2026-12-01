@@ -63,7 +63,10 @@ const findCombinations = (target, buttonA, buttonB) => {
 };
 
 const findCheapestCombination = (combinations) => {
-	return combinations.reduce((min, current) => (current.cost < min.cost ? current : min), combinations[0]);
+	return combinations.reduce(
+		(min, current) => (current.cost < min.cost ? current : min),
+		combinations[0]
+	);
 };
 
 const extractNumbers = (str) => {

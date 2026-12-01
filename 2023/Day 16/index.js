@@ -6,7 +6,8 @@ const target = 'puzzle';
 const data = getFileData(import.meta, target);
 const map = data.map((e) => e.split(''));
 let energized = create2DArray(map.length, map[0].length, '.');
-const getEnergizedMap = () => energized.map((e) => e.map((f) => (f === '.' ? '.' : '#')).join('')).join('\n');
+const getEnergizedMap = () =>
+	energized.map((e) => e.map((f) => (f === '.' ? '.' : '#')).join('')).join('\n');
 const resetEnergized = () => (energized = create2DArray(map.length, map[0].length, '.'));
 
 // Fire Beam

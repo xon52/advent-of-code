@@ -50,7 +50,9 @@ const run = (puzzle) => {
 				correctedMessage = correctMessage(correctedMessage);
 			}
 			// console.log(message, correctedMessage);
-			result += parseInt(correctedMessage.split(',')[Math.floor(correctedMessage.split(',').length / 2)]);
+			result += parseInt(
+				correctedMessage.split(',')[Math.floor(correctedMessage.split(',').length / 2)]
+			);
 		}
 	});
 

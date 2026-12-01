@@ -10,7 +10,6 @@ const run = (puzzle) => {
 	const memo = new Map();
 
 	const countTimelines = (row, col) => {
-
 		// Check memoization cache
 		const key = `${row},${col}`;
 		if (memo.has(key)) {

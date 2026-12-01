@@ -10,7 +10,7 @@ const run = (puzzle) => {
 	const addBeam = (row, col) => {
 		if (row < 0 || row >= grid.length || col < 0 || col >= grid[row].length) return;
 		else grid[row][col] = '|';
-	}
+	};
 
 	grid.forEach((row, r) => {
 		row.forEach((col, c) => {

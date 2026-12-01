@@ -1,0 +1,4 @@
+node_modules
+*.txt
+pnpm-lock.yaml
+package-lock.json

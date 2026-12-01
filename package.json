@@ -1,5 +1,12 @@
 {
-  "name": "advent-of-code-2023",
-  "version": "1.0.0",
-  "type": "module"
+	"name": "advent-of-code-2023",
+	"version": "1.0.0",
+	"type": "module",
+	"devDependencies": {
+		"prettier": "^3.10.1"
+	},
+	"scripts": {
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
+	}
 }

@@ -53,7 +53,12 @@ const parseInput = (data) => {
 
 			const shape = [];
 			// Read shape lines until we hit another index line or region line
-			while (i < data.length && data[i].trim() && !data[i].includes('x') && !/^\d+:/.test(data[i])) {
+			while (
+				i < data.length &&
+				data[i].trim() &&
+				!data[i].includes('x') &&
+				!/^\d+:/.test(data[i])
+			) {
 				shape.push(data[i].split(''));
 				i++;
 			}
