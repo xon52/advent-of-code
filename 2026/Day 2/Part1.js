@@ -1,26 +1,31 @@
 import { getFileData } from '../../helpers/index.js';
 
+/*
+roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+obbvb -> 16
+roygbv -> 11
+vbgyor -> 30
+vvvvvv -> 35
+*/
+
 const solve = (source) => {
 	const rawData = getFileData(import.meta, source);
-	const data = rawData.map(Number);
-
-	const counts = {};
-
-	for (let i = 0; i < data.length; i++) {
-		const current = data[i];
-		if (counts[current]) {
-			counts[current]++;
-		} else {
-			counts[current] = 1;
+	const instructions = rawData[0];
+	const pattern = 'roygbv';
+	const distances = [];
+	for (let i=0, j=0, d=0; i < instructions.length; d++) {
+		if (instructions[i].localeCompare(pattern[j])===0) {
+			distances.push(d);
+			d = 0;
+			i++;
 		}
+		j = j===pattern.length-1?0:j+1;
 	}
 
-	const countsEntries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-	const top3 = countsEntries.slice(0, 3);
-	const top3Sum = top3.reduce((acc, curr) => acc * curr[0], 1);
+	const distance = distances.reduce((p, c)=>p+c,0)
 
-	console.log(source, top3Sum);
+	console.log(source, distance);
 };
 
 solve('sample');
-// solve('puzzle');
+solve('puzzle');
