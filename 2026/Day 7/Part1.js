@@ -1,8 +1,50 @@
 import { getFileData } from '../../helpers/index.js';
 
 const solve = (input) => {
-	return input
+	const locations = new Map();
+	const queue = [...input];
+	let limitGuard = 10000;
+	while (queue.length > 0) {
+		if (limitGuard < 1) throw new Error('Not working');
+		if (locations.has('SHOVEL')) break;
+
+		const instruction = queue.shift();
+		// Exact coords
+		if (instruction.includes(' is at ')) {
+			const [id, coords] = instruction.split(' is at ');
+			locations.set(id, coords);
+			continue;
+		}
+		// Relative distance
+		if (instruction.includes(' from ')) {
+			const [id, rel_coords, rel_id] = instruction.split(/ is | from /);
+			if (locations.has(rel_id)) {
+				const [x, y] = locations.get(rel_id).split(',');
+				const [rel_x, rel_y] = rel_coords.split(',');
+				const new_x = Number(x) + Number(rel_x);
+				const new_y = Number(y) + Number(rel_y);
+				locations.set(id, `${new_x},${new_y}`);
+				continue;
+			}
+		}
+		// Between
+		if (instruction.includes(' between ')) {
+			const [id, id_A, id_B] = instruction.split(/ is between | and /);
+			if (locations.has(id_A) && locations.has(id_B)) {
+				const [x_A, y_A] = locations.get(id_A).split(',');
+				const [x_B, y_B] = locations.get(id_B).split(',');
+				const new_x = (Number(x_A) + Number(x_B)) / 2;
+				const new_y = (Number(y_A) + Number(y_B)) / 2;
+				locations.set(id, `${new_x},${new_y}`);
+				continue;
+			}
+		}
+
+		queue.push(instruction);
+		limitGuard--;
+	}
+	return locations.get('SHOVEL');
 };
 
 console.log('Sample: ', solve(getFileData(import.meta, 'sample')));
-// console.log('Puzzle: ', solve(getFileData(import.meta, 'puzzle')));
+console.log('Puzzle: ', solve(getFileData(import.meta, 'puzzle')));
