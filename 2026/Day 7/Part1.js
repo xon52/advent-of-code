@@ -3,9 +3,10 @@ import { getFileData } from '../../helpers/index.js';
 const solve = (input) => {
 	const locations = new Map();
 	const queue = [...input];
-	let limitGuard = 10000;
+	// If this reaches the queue size, a full pass made no progress.
+	let deferred = 0;
 	while (queue.length > 0) {
-		if (limitGuard < 1) throw new Error('Not working');
+		if (deferred >= queue.length) break;
 		if (locations.has('SHOVEL')) break;
 
 		const instruction = queue.shift();
@@ -41,7 +42,7 @@ const solve = (input) => {
 		}
 
 		queue.push(instruction);
-		limitGuard--;
+		deferred++;
 	}
 	return locations.get('SHOVEL');
 };
